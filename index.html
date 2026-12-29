@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- bundle {"name":"frame-gaps","cases":["burst","spread","threshold"]} -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>Engineering Replays · Boyu Wu</title>
+<style>:root{--bg:#f5f6f0;--ink:#152c28;--dim:#50645f;--line:#d7e0d9;--teal:#076c59;--orange:#b13a0c;--mint:#bffc8e;--card:#fff;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.shell{width:min(1160px,91%);margin:auto}header,.brand,.links,nav,.bar,.switch,.tools,footer,.foot,.metric,.line,.badge,.section-no{display:flex;align-items:center}
+header,.bar,footer,.foot,.metric,.line{justify-content:space-between;gap:14px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}.brand{gap:11px;font-weight:740;font-size:17px;letter-spacing:-.4px}.brand span{color:#829087}.brand b{font-weight:450;color:var(--dim)}.links{gap:22px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+button,a{font:inherit;font-weight:570;font-size:14px}
+button{display:inline-block;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:none;color:var(--ink);padding:8px 14px;transition:background-color .12s}
+button:hover{background-color:#e2ede6}button[aria-pressed=true],.primary{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4080e9;outline-offset:3px}
+nav{gap:12px;margin-top:25px;flex-wrap:wrap}
+nav span{font:12px var(--mono);opacity:.75;margin-right:10px}nav button{border-color:transparent;padding:8px 16px}
+.intro{margin:32px 0 25px}.section-no{color:var(--teal);font:700 12px var(--mono);letter-spacing:1.1px;gap:10px}.section-no:before{content:"";width:21px;height:2px;background:var(--teal)}
+h1{font-size:clamp(30px,4.25vw,53px);font-weight:720;letter-spacing:-1.8px;line-height:1.18;margin:14px 0 12px;text-wrap:balance}
+p{margin:0;line-height:1.7}.intro p{font-size:17px;color:var(--dim);max-width:880px}
+.switch{background:#e7ece6;border-radius:10px;padding:4px;gap:2px;flex-wrap:wrap}.switch button{border:none;padding:8px 15px;font-size:14px;line-height:1.45;color:var(--dim)}.switch button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 3px #0a3f3024}.tools{gap:10px}
+.grid{margin-top:15px;display:grid;grid-template-columns:minmax(0,1.92fr) minmax(305px,1fr);gap:16px;align-items:stretch}
+.card,#editor{border:1px solid var(--line);border-radius:18px;padding:25px 28px;background:var(--card);min-width:0}
+.card .bar{margin:0 0 18px;align-items:baseline}.card small,small,.foot,footer,#hint{font-size:13px;color:var(--dim)}
+h2,h3{margin:0;font-size:17px;font-weight:690;line-height:1.4;letter-spacing:-.2px}
+.dark{background:#113b34;color:#fafdf9;border-color:#113b34;display:flex;flex-direction:column;justify-content:space-between;gap:23px}
+.badge{display:inline-flex;gap:8px;color:var(--mint);font-size:13px;font-weight:600}.badge:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}.attention{color:#ffbf84}
+.result{letter-spacing:-2px;font:660 clamp(31px,3.3vw,46px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:15px 0 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dark p{color:#d7e9e1;line-height:1.7}.metric{padding:10px 0;border-top:1px solid #ffffff37;color:#c0dad0;font-size:14px}.metric:last-child{padding-bottom:0}.metric b{color:white;font-family:var(--mono);text-align:right;overflow-wrap:anywhere;max-width:66%}.metric span{overflow-wrap:anywhere}
+.timeline{padding:0;margin:0;max-height:430px;overflow:auto}
+.event{display:grid;grid-template-columns:30px 24px minmax(0,1fr) auto;position:relative;align-items:center;gap:12px;min-height:49px;padding:7px 0;font-size:14px}.event strong{font-weight:550;overflow-wrap:anywhere}
+.event code,.event time,.mono{font:13px var(--mono);color:var(--dim)}.event time{text-align:center;font-size:12px}
+.event i{height:24px;width:24px;position:relative;z-index:1;background:#eff2ee;text-align:center;color:var(--dim);font:bold 15px/24px var(--mono);border-radius:50%;font-style:normal}
+.event:not(:last-child):after{content:'';position:absolute;left:53px;top:50%;height:100%;width:1px;background:var(--line)}
+.event.good i,.good mark{background:#dbf4e6;color:var(--teal)}.event.bad i,.bad mark{background:#ffecdc;color:var(--orange)}
+mark{color:var(--dim);background:#f0f3ef;border-radius:5px;font:600 12px/1.3 var(--mono);padding:5px 7px;text-align:right}
+.foot{padding:19px 0 0;align-items:flex-start}.foot p{max-width:820px}.foot b{color:var(--ink)}
+.scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;font-weight:560;color:var(--dim);background:white;position:sticky;top:0}td:first-child,th:first-child{text-align:left}td:first-child{font-family:var(--mono)}td:last-child,th:last-child{text-align:left;padding-left:22px}
+td.bad{color:var(--orange);font-weight:600}td.good{color:var(--teal)}.chart{margin:14px 0 0}.chart svg{height:84px;width:100%;display:block;margin-top:6px}
+.chart .line b{font:600 13px var(--mono)}.chart .line span{font:12px var(--mono);color:var(--dim)}.legend{font-size:12px;color:var(--dim);margin-top:12px}
+#editor{margin:15px 0}#hint{margin:10px 0}textarea{border-radius:8px;border:1px solid var(--line);background:#f8f9f6;padding:15px;width:100%;height:238px;resize:vertical;font:13px/1.55 var(--mono);margin:0 0 10px;color:var(--ink)}#error{color:var(--orange);font-size:13px}footer{border-top:1px solid var(--line);margin:32px 0 20px;padding-top:18px;font-size:12px}
+[hidden],nav:empty{display:none}.dark a{color:var(--mint)}.primary:hover{background:var(--teal)}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.brand b,.brand span{display:none}.dark{gap:15px}.card,#editor{padding:21px}.intro{margin:26px 0 20px}.intro p{font-size:15px}.bar{flex-wrap:wrap}.bar.top{gap:10px}.card .bar{gap:6px}nav{gap:5px}nav button{padding:8px 10px}footer{flex-wrap:wrap}}
+@media(max-width:570px){header{padding:14px 0}.brand{gap:7px}.links{gap:12px}.links button{padding:6px 9px}.brand svg{width:28px}nav{justify-content:space-between;gap:0;margin-top:15px}nav button{font-size:13px;padding:7px 8px}nav span{display:none}.switch{width:100%;justify-content:space-evenly}.switch button{flex:1 1 auto;padding:7px 5px;font-size:12px}.tools{justify-content:space-between;width:100%}.tools button{font-size:13px;flex:1;padding:7px}.card,#editor{padding:17px 14px;border-radius:14px}.event{grid-template-columns:20px 24px minmax(0,1fr) auto;gap:7px;font-size:13px}.event:not(:last-child):after{left:38.5px}.event mark{font-size:11px;padding:5px}.chart .line{gap:3px;flex-wrap:wrap}.chart .line span{font-size:11px}td,th{font-size:12px;padding:10px 4px}td:last-child,th:last-child{padding-left:9px}.intro{margin:23px 0 18px}.section-no{font-size:11px}h1{margin:12px 0;letter-spacing:-1px}.grid{gap:10px;margin-top:10px}.foot{font-size:12px}.metric{font-size:13px}footer{gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#143f38"/><path d="M5 20H10L13 9 19 26 22 15 24 20H29" fill="none" stroke="#baff87" stroke-width="2.5" stroke-linejoin="round"/></svg> Boyu Wu<span> / </span><b>Engineering Replays</b></div>
+<div class="links"><a id="repo" href="https://github.com/Etherstrings" target="_blank" rel="noreferrer">GitHub ↗</a><button id="lang">English</button></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<section id="editor" hidden>
+<div class="bar"><strong id="editlabel"></strong><div class="tools"><input type="file" hidden accept=".json,application/json" id="file"><button id="load"></button><button id="reset"></button></div></div>
+<p id="hint"></p>
+<textarea id="input" spellcheck="false" aria-labelledby="editlabel" maxlength="8000000"></textarea>
+<div class="bar"><button class="primary" id="run"></button><span id="error" role="alert"></span></div>
+</section>
+<footer><span id="privacy"></span><a href="https://github.com/Etherstrings/storyboard-cut" rel="noreferrer" target="_blank">Storyboard Cut ↗</a></footer>
+</div>
+<script>
+'use strict';
+/* START BUNDLE */const analyze={"frame-gaps":// Use original per-frame durations, not FPS averaged over seconds.
+function(input) {
+  const {thresholdMs, a, b}=input ?? {};
+  const valid = m => Number.isFinite(m) && m>0 && m<=60000;
+  if (!valid(thresholdMs)) throw Error('thresholdMs must be positive and at most 60000.');
+  function describe(frames) {
+    if (!Array.isArray(frames) || !frames.length || frames.length>200000 || !frames.every(valid))
+      throw Error('Each series needs 1–200000 frame durations in (0, 60000] ms.');
+    let elapsed=0,slow=0,episodes=0,streak=null,longest=null;
+    for (const [index,ms] of frames.entries()) {
+      if (ms>thresholdMs) {
+        slow++;
+        if (!streak) {
+          episodes++;
+          streak={from:index+1,to:index+1,startMs:elapsed,durationMs:0};
+        }
+        streak.to=index+1;
+        streak.durationMs+=ms;
+        if (!longest || streak.durationMs>longest.durationMs) longest={...streak};
+      } else streak=null;
+      elapsed+=ms;
+    }
+    const sorted=[...frames].sort((x,y)=>x-y);
+    return {frames:frames.length,totalMs:elapsed,avgFps:1000*frames.length/elapsed,
+      p99Ms:sorted[Math.ceil(.99*frames.length)-1],slow,episodes,longest};
+  }
+  const A=describe(a), B=describe(b);
+  return {thresholdMs, a:A, b:B};
+}
+}, samples={"frame-gaps":{"burst":{"thresholdMs":16.67,"a":[8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8],"b":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,38,38,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]},"spread":{"thresholdMs":16.67,"a":[8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8],"b":[8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8]},"threshold":{"thresholdMs":40,"a":[8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,8,8,8,8,8,8,8,8,8,8,8,8],"b":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,38,38,38,38,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}}};/* END BUNDLE */
+const $=id=>document.getElementById(id);
+const names=Object.keys(samples);
+const titles={"frame-gaps":"Frame Gaps"};
+const opts=new URLSearchParams(location.hash.slice(1));
+let en=opts.get('lang')==='en', key=names.includes(opts.get('project'))?opts.get('project'):names[0], sel=0, custom=null, result, editing=false;
+const t=(zh,eng)=>en?eng:zh;
+const num=n=>String(n).padStart(2,'0');
+const fmt=x=>Number(x.toFixed(2));
+const metric=(label,v)=>`<div class="metric"><span>${label}</span><b>${v}</b></div>`;
+const headline=(a,b)=>`<div class="bar"><h2>${a}</h2><small>${b}</small></div>`;
+function aside(warn,badge,value,description,stats){
+ return `<aside class="card dark" aria-live="polite"><div><div class="badge ${warn?'attention':''}">${badge}</div><div class="result">${value}</div><p>${description}</p></div><div>${stats}</div></aside>`;
+}
+function frameGaps(data,r){
+ const peak=Math.max(...['a','b'].map(k=>data[k].reduce((x,y)=>Math.max(x,y),0)),data.thresholdMs);
+ const y=x=>90-84*x/peak;
+ function chart(k) {
+  const frames=data[k], stats=r[k], size=Math.min(320,frames.length), w=640/size;
+  let bars='';
+  for(let i=0;i<size;i++){
+   let ms=0;
+   for(let j=Math.floor(i*frames.length/size);j<Math.floor((i+1)*frames.length/size);j++) ms=Math.max(ms,frames[j]);
+   bars+=`<rect x="${i*w}" y="${y(ms)}" width="${w*.87}" height="${90-y(ms)}" fill="${ms>r.thresholdMs?'#d75820':'#087865'}"/>`;
+  }
+  const line=y(r.thresholdMs);
+  return `<div class="chart"><div class="line"><b>${k.toUpperCase()} · ${stats.avgFps.toFixed(1)} FPS</b><span>P99 ${fmt(stats.p99Ms)} ms &nbsp; ${t('慢帧','Slow')} ${stats.slow} / ${stats.frames}</span></div>
+   <svg aria-label="${t('帧耗时序列','Frame times')} ${k}" viewBox="0 0 640 92" preserveAspectRatio="none" role="img">${bars}<path d="M0 ${line}H640" stroke="#794425" stroke-width="1.2" stroke-dasharray="4 4"/></svg></div>`;
+ }
+ const A=r.a.longest?.durationMs??0, B=r.b.longest?.durationMs??0;
+ const ratio=A>0&&B>A?(B/A).toFixed(1)+'×':fmt(B)+' ms';
+ const msg=sel===0&&!custom?t('两组各有 4 个慢帧。A 把它们分散开，B 把它们挤在一起。B 连续 152 毫秒都在输出慢帧。','Both traces have four slow frames. In B, they run back to back, forming one 152 ms stretch.'):!A&&!B?t('当前阈值下没有慢帧。试试把阈值调低。','No frames exceed this threshold. Try lowering it.'):t('每次回到阈值以内就结束一个片段。最长片段按累计耗时比较。','A frame at or below the threshold ends a run. Longest refers to total duration.');
+ const display=headline(t('逐帧耗时','Frame times'),t('虚线为阈值 ','Dashed threshold ')+data.thresholdMs+' ms')+chart('a')+chart('b')+
+ '<div class="legend">'+t('横轴为帧序号，橙色表示超过阈值。每组超过 320 帧时按区间显示峰值。','Frame index → Orange exceeds the threshold. Above 320 frames, each column shows a bucket maximum.')+'</div>';
+ const title=A>0&&B>A?t('最长慢帧片段 · B 相对 A','Longest slow run · B vs A'):t('B 最长慢帧片段','B · longest slow run');
+ return [display,aside(B>A,title,ratio,msg,metric(t('A 最长片段','Longest in A'),fmt(A)+' ms')+metric(t('B 最长片段','Longest in B'),fmt(B)+' ms')+metric(t('B 片段起点','B run starts at'),r.b.longest?fmt(r.b.longest.startMs)+' ms':'—'))];
+}
+function config(){
+ return {
+ 'frame-gaps':{
+  question:t('平均帧率一样，为什么有一局更卡？','Same FPS. Why does one run feel worse?'),
+  sub:t('把相同的 100 帧换个顺序。平均帧率和 P99 耗时完全一样，连续慢帧的时长却变了。','Reorder the same 100 frames. Average FPS and p99 frame time stay identical, but the longest slow stretch changes.'),
+  buttons:t(['慢帧扎堆','把慢帧打散','阈值升到 40 ms'],['Clustered','Spread out','40 ms limit']),
+  rule:t('连续超过阈值的帧耗时相加，得到片段时长。这里显示的是慢帧持续时间，不等于画面完全冻结的时间，也不能据此归因到 CPU 或显卡。','A run sums contiguous frame durations strictly over the threshold. This is time spent in slow frames, not a complete freeze or a CPU/GPU diagnosis.'),
+  schema:t('a、b 为按时间排列的单帧耗时数组，单位毫秒。thresholdMs 是慢帧阈值。','a and b are ordered arrays of frame durations in ms. thresholdMs sets the slow-frame threshold.'),
+  render:frameGaps
+ }}[key];
+}
+const sample=()=>Object.values(samples[key])[sel];
+const dataNow=()=>custom||sample();
+function updateInput(){
+ $('input').value=JSON.stringify(dataNow(),null,2);
+ $('error').textContent='';
+}
+function draw(){
+ const cfg=config(),data=dataNow();
+ const params=new URLSearchParams({project:key,lang:en?'en':'zh'});
+ if(!custom&&sel>0)params.set('case',Object.keys(samples[key])[sel]);
+ try{history.replaceState(null,'','#'+params);}catch{}
+ result=analyze[key](data);
+ const [figure,details]=cfg.render(data,result);
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.title=titles[key]+' · Boyu Wu';
+ $('repo').href='https://github.com/Etherstrings/'+key;
+ $('load').textContent=t('读取本地 JSON','Load local JSON');
+ $('lang').textContent=en?'中文':'English';
+ $('nav').innerHTML=names.length===1?'':names.map((n,i)=>`<button data-key="${n}" aria-pressed="${key===n}"><span>${num(i+1)}</span>${titles[n]}</button>`).join('');
+ $('main').innerHTML=`
+ <section class="intro"><div class="section-no">${titles[key].toUpperCase()} &nbsp; / &nbsp; ${custom?t('本地输入','LOCAL INPUT'):t('合成样例','SYNTHETIC EXAMPLE')}</div>
+ <h1>${cfg.question}</h1><p>${custom?cfg.schema:cfg.sub}</p></section>
+ <div class="bar top"><div class="switch">${cfg.buttons.map((v,i)=>`<button data-demo="${i}" aria-pressed="${!custom&&i===sel}">${v}</button>`).join('')}</div>
+ <div class="tools"><button id="edit" aria-expanded="${editing}" aria-controls="editor">${editing?t('收起输入','Hide input'):t('修改输入','Edit input')}</button><button id="save">${t('导出结果 ↓','Export JSON ↓')}</button></div></div>
+ <div class="grid"><section class="card">${figure}</section>${details}</div>
+ <div class="foot"><p><b>${t('计算方法','Method')}</b>　${cfg.rule}</p></div>`;
+ $('privacy').textContent=t('在浏览器本地计算。样例均为虚构，页面不上传或保存输入。','Runs locally in your browser. All examples are synthetic. No uploads or local storage.');
+ $('editor').hidden=!editing;
+ $('editlabel').textContent=t('输入 JSON','Input JSON');
+ $('reset').textContent=t('恢复当前样例','Reset example');
+ $('hint').textContent=cfg.schema+' '+t('请使用脱敏数据，导出结果会包含标识。','Remove private data first. The export includes identifiers.');
+ $('run').textContent=t('重新计算 ↑','Recalculate ↑');
+}
+function launch(k,i=0){
+ key=k;sel=i;custom=null;editing=false;updateInput();draw();
+}
+$('lang').onclick=()=>{en=!en;draw();};
+$('nav').onclick=e=>{const b=e.target.closest('[data-key]'); if(b)launch(b.dataset.key);};
+$('main').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.demo!==undefined){sel=Number(b.dataset.demo);custom=null;updateInput();draw();}
+ if(b.id==='edit'){editing=!editing;draw();if(editing)$('editor').scrollIntoView({block:'nearest'});}
+ if(b.id==='save'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  a.download=key+'-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ }
+};
+$('reset').onclick=()=>{custom=null;updateInput();draw();};
+$('run').onclick=()=>{
+ try{
+  const input=JSON.parse($('input').value);
+  analyze[key](input);custom=input;$('error').textContent='';draw();
+  $('main').scrollIntoView({block:'start'});
+ }catch(err){$('error').textContent=t('未更新结果。','Result unchanged. ')+(err instanceof SyntaxError?t('请检查 JSON 格式。','Check JSON syntax.'):err.message);}
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0], current=key;
+ $('file').value='';
+ if(!f)return;
+ if(f.size>8000000){$('error').textContent=t('文件超过 8 MB。','File exceeds 8 MB.');return;}
+ try{
+  const raw=await f.text();
+  if(current!==key||!editing)return;
+  $('input').value=raw;
+  $('run').click();
+ }catch{$('error').textContent=t('文件读取失败。','Cannot read this file.');}
+};
+function visit(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ const k=names.includes(p.get('project'))?p.get('project'):names[0];
+ en=p.get('lang')==='en';
+ launch(k,Math.max(0,Object.keys(samples[k]).indexOf(p.get('case'))));
+}
+window.addEventListener('hashchange',visit);
+visit();
+
+</script>
+</body></html>
