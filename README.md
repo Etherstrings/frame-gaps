@@ -13,6 +13,10 @@
 
 Open `index.html` locally, select **Clustered**, then **Spread out**. Both traces contain 96 frames of 8 ms each and 4 frames of 38 ms each. Both average about 108.7 FPS with a p99 of 38 ms. The longest slow run grows from 38 ms to 152 ms when those four frames become adjacent.
 
+### Need a report from two CSV files?
+
+The [free demo](https://etherstrings.github.io/frame-gaps/#lang=en) compares JSON traces and exports JSON. For a report to share, the optional [English download on Patreon · US$4](https://www.patreon.com/Etherstrings/posts/frame-time-find-179833237) reads two CSV files and writes an HTML report, CSV tables and a JSON summary. It runs locally with Python 3.9+. Use the columns `scene,preset,frame,ms,limit_ms`, with one row per frame.
+
 ## Try your own measurements
 
 No external packages. The CLI uses Node.js 20+. The browser demo runs offline.
@@ -39,6 +43,10 @@ Supply two ordered arrays of individual frame durations in milliseconds, each co
 打开本地 `index.html`，比较“慢帧扎堆”和“把慢帧打散”。仅改变顺序，最长连续慢帧时长就相差四倍。可替换两组逐帧毫秒值，调整阈值后导出 JSON。合成数据只说明排序的影响。工具不采集进程、不修改系统，也不承诺优化效果。
 
 Open **Edit input → Load local JSON** to import a file up to 8 MB. Sample links preserve the selected example and language. Custom input stays in the browser and is never encoded in a link.
+
+### 想把两份 CSV 做成报告？
+
+[免费网页](https://etherstrings.github.io/frame-gaps/)可直接比较两组 JSON 并导出结果。需要把两次采样交给同事或客户时，可选[中文离线报告工具 · SkillPay ¥19](https://skillpay.alipay.com/shelf/product?productId=P0806000219891428&merchantCode=etherstrings)。用 Python 3.9 或以上版本在本机运行，输入两份逐帧 CSV，输出 HTML 报告、CSV 明细和 JSON 汇总。每帧一行，表头为 `scene,preset,frame,ms,limit_ms`。
 
 ## Development
 

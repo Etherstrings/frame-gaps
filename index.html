@@ -45,6 +45,10 @@ td.bad{color:var(--orange);font-weight:600}td.good{color:var(--teal)}.chart{marg
 [hidden],nav:empty{display:none}.dark a{color:var(--mint)}.primary:hover{background:var(--teal)}
 @media(max-width:840px){.grid{grid-template-columns:1fr}.brand b,.brand span{display:none}.dark{gap:15px}.card,#editor{padding:21px}.intro{margin:26px 0 20px}.intro p{font-size:15px}.bar{flex-wrap:wrap}.bar.top{gap:10px}.card .bar{gap:6px}nav{gap:5px}nav button{padding:8px 10px}footer{flex-wrap:wrap}}
 @media(max-width:570px){header{padding:14px 0}.brand{gap:7px}.links{gap:12px}.links button{padding:6px 9px}.brand svg{width:28px}nav{justify-content:space-between;gap:0;margin-top:15px}nav button{font-size:13px;padding:7px 8px}nav span{display:none}.switch{width:100%;justify-content:space-evenly}.switch button{flex:1 1 auto;padding:7px 5px;font-size:12px}.tools{justify-content:space-between;width:100%}.tools button{font-size:13px;flex:1;padding:7px}.card,#editor{padding:17px 14px;border-radius:14px}.event{grid-template-columns:20px 24px minmax(0,1fr) auto;gap:7px;font-size:13px}.event:not(:last-child):after{left:38.5px}.event mark{font-size:11px;padding:5px}.chart .line{gap:3px;flex-wrap:wrap}.chart .line span{font-size:11px}td,th{font-size:12px;padding:10px 4px}td:last-child,th:last-child{padding-left:9px}.intro{margin:23px 0 18px}.section-no{font-size:11px}h1{margin:12px 0;letter-spacing:-1px}.grid{gap:10px;margin-top:10px}.foot{font-size:12px}.metric{font-size:13px}footer{gap:6px}}
+.report-offer{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;border-top:1px solid var(--line);padding:24px 0}
+.report-offer>div{flex:1 1 32rem}.report-offer h2{margin:0;font-size:18px;line-height:1.4}.report-offer p{margin:6px 0 0;color:var(--dim);font-size:14px}
+.report-offer a{display:inline-block;padding:10px 15px;border-radius:8px;color:white;background:var(--teal);max-width:100%;text-align:center}
+.report-offer a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -58,6 +62,11 @@ td.bad{color:var(--orange);font-weight:600}td.good{color:var(--teal)}.chart{marg
 <p id="hint"></p>
 <textarea id="input" spellcheck="false" aria-labelledby="editlabel" maxlength="8000000"></textarea>
 <div class="bar"><button class="primary" id="run"></button><span id="error" role="alert"></span></div>
+</section>
+<section class="report-offer" aria-labelledby="report-title">
+  <div><h2 id="report-title"></h2><p id="report-description"></p></div>
+  <a id="report-zh" href="https://skillpay.alipay.com/shelf/product?productId=P0806000219891428&amp;merchantCode=etherstrings" target="_blank" rel="noopener noreferrer" lang="zh-CN" hidden>中文工具 · SkillPay ¥19 ↗</a>
+  <a id="report-en" href="https://www.patreon.com/Etherstrings/posts/frame-time-find-179833237" target="_blank" rel="noopener noreferrer" lang="en" hidden>English tool · Patreon US$4 ↗</a>
 </section>
 <footer><span id="privacy"></span><a href="https://github.com/Etherstrings/storyboard-cut" rel="noreferrer" target="_blank">Storyboard Cut ↗</a></footer>
 </div>
@@ -166,6 +175,13 @@ function draw(){
  <div class="tools"><button id="edit" aria-expanded="${editing}" aria-controls="editor">${editing?t('收起输入','Hide input'):t('修改输入','Edit input')}</button><button id="save">${t('导出结果 ↓','Export JSON ↓')}</button></div></div>
  <div class="grid"><section class="card">${figure}</section>${details}</div>
  <div class="foot"><p><b>${t('计算方法','Method')}</b>　${cfg.rule}</p></div>`;
+ $('report-title').textContent=t('想把两份 CSV 做成报告？','Need a report from two CSV files?');
+ $('report-description').textContent=t(
+  '本页免费比较和导出 JSON。另有独立的 Python 3.9+ 离线工具，可将两份逐帧 CSV 整理成 HTML 报告、CSV 明细和 JSON 汇总。',
+  'JSON analysis and export are free here. An optional offline tool for Python 3.9+ turns two per-frame CSV files into an HTML report, CSV tables and a JSON summary.'
+ );
+ $('report-zh').hidden=en;
+ $('report-en').hidden=!en;
  $('privacy').textContent=t('在浏览器本地计算。样例均为虚构，页面不上传或保存输入。','Runs locally in your browser. All examples are synthetic. No uploads or local storage.');
  $('editor').hidden=!editing;
  $('editlabel').textContent=t('输入 JSON','Input JSON');
